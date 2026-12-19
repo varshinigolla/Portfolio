@@ -121,3 +121,17 @@ function frame() {
 setMotion(!reduced.matches);
 motion.onclick = () => setMotion(document.documentElement.classList.contains('paused'));
 reduced.onchange = () => setMotion(!reduced.matches);
+
+const eventViewer = document.querySelector('#event-viewer');
+const enlargedPhoto = eventViewer.querySelector('img');
+for (const button of document.querySelectorAll('.event-photo')) {
+  button.addEventListener('click', () => {
+    const photo = button.querySelector('img');
+    enlargedPhoto.src = photo.src;
+    enlargedPhoto.alt = photo.alt;
+    eventViewer.showModal();
+  });
+}
+eventViewer.addEventListener('click', event => {
+  if (event.target === eventViewer) eventViewer.close();
+});
